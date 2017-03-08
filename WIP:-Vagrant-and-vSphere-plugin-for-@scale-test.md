@@ -1,5 +1,5 @@
 # Introduction
-"Vagrant - the command line utility for managing the life-cycle of virtual machines." 
+"Vagrant - the command line utility for managing the life-cycle of virtual machines."
 vagrant-vsphere - VMware vSphere provider for Vagrant, allowing Vagrant to control and provision machines using VMware 
 vSphere. 
 First of all we can use this tool to deployment InfraSIM @scale test environment on vCenter, the VMs resources allocation will heavily relay on vSphere DRS (Distributed Resource Scheduler).
