@@ -5,7 +5,7 @@ vSphere. First, we can use vagrant to deployment InfraSIM @scale test environmen
 We can execute vagrant up, halt, reload, provision, destroy and ssh...command on VMs in parallel.
 
 # Setup
-> $ sudo apt-get install ruby-full
+> $ sudo apt-get install ruby-full 
 > $ sudo apt install ruby-bundler
 Install the latest version vagrant from https://www.vagrantup.com/downloads.html
 > $ wget https://releases.hashicorp.com/vagrant/1.9.2/vagrant_1.9.2_x86_64.deb 
