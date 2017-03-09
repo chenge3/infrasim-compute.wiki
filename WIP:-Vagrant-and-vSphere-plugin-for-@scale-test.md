@@ -4,7 +4,7 @@ vagrant-vsphere - VMware vSphere provider for Vagrant, allowing Vagrant to contr
 vSphere. First, we can use vagrant to deployment InfraSIM @scale test environment on vCenter, the VMs resources allocation will follow vSphere DRS (Distributed Resource Scheduler).
 We can execute vagrant up, halt, reload, provision, destroy and ssh...command on VMs in parallel.
 
-## Setup
+## Vagrant and vSphere plugin setup
 Here we select a VM with Ubuntu 16.04 installed as Vagrant host server.
 
 Vagrant installation:
@@ -31,8 +31,14 @@ Install vagrant-vsphere plugin:
 
 > $ vagrant plugin install vagrant-vsphere
 
-## The vagrant-vsphere box are hosted via Atlas in InfraSIM/infrasim-compute organization.
-## Prepare for the Vagrantfile base on vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
+## The vagrant-vsphere box are hosted via Atlas in "InfraSIM/infrasim-compute" organization, we can define it in Vagrantfile.
+   https://atlas.hashicorp.com/InfraSIM/boxes/infrasim-compute
+
+## Prepare for the Vagrantfile base on test vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
+   https://github.com/InfraSIM/tools
+   
+   
+
 
 
 
