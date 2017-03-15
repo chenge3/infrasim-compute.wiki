@@ -44,6 +44,7 @@ You can also create a register vm through ESXi vim-cmd.
 `# vim-cmd solo/registervm /vmfs/volumes/datastore_name/VM_directory/VM_name.vm`
 
 ## Create Customization Specifications through vSphere Center
+This spec will be used one you need to set static IP for "private network".
 One key point, the NIC numbers in "spec" should match the NIC numbers in vm template.
 ![Create Customization Specification ](https://github.com/chenge3/farm/blob/master/Create_Customization_Specifications%20(2).jpeg)
 
