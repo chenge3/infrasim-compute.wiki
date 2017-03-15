@@ -37,7 +37,8 @@ Install vagrant-vsphere plugin:
 ## Prepare for the **Vagrantfile** base on test vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
    https://github.com/InfraSIM/tools
 
-## Create a template/vm in vSphere/vCenter for vagrant proceed. Make sure the "template inventory location" and "template name" is the same as in **Vagrantfile**
+## Create a template/vm in vSphere/vCenter for vagrant proceed. 
+Make sure the "template inventory location" and "template name" is the same as in **Vagrantfile**
 ![Clone a template in vCenter](https://github.com/chenge3/farm/blob/master/clone_to_template_in_vCenter%20(2).jpeg)
 
 You can also create a register vm through ESXi vim-cmd.
