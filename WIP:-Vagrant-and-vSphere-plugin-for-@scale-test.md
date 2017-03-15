@@ -35,7 +35,8 @@ Install vagrant-vsphere plugin:
 Which is hosted via Atlas in "InfraSIM/infrasim-compute" organization, we can define it in Vagrantfile.
    https://atlas.hashicorp.com/InfraSIM/boxes/infrasim-compute
 
-## Prepare for the **Vagrantfile** base on test vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
+## Prepare for the **Vagrantfile** 
+Please prepare this file base on your exact test vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
    https://github.com/InfraSIM/tools
 
 ## Create a template/vm in vSphere/vCenter for vagrant proceed. 
