@@ -51,8 +51,10 @@ This "spec" will be used one you need to set static IP for "private network".
 One key point, the NIC numbers in "spec" should match the NIC numbers in vm template.
 ![Create Customization Specification ](https://github.com/chenge3/farm/blob/master/Create_Customization_Specifications%20(2).jpeg)
 
-# Run the vagrant command in Vagrant server to clone VMs in vCenter.
+## Run the vagrant command in Vagrant server to clone VMs in vCenter.
 `$ vagrant up --provider=vsphere`
+
+### After all InfraSIM virtual nodes powered up, you can refer to Ansible playbook for further operation on InfraSIMs.
 
 # Reference
 https://www.vagrantup.com/docs/ 
