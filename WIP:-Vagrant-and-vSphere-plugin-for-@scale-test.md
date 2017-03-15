@@ -31,7 +31,8 @@ Install vagrant-vsphere plugin:
 
 > $ vagrant plugin install vagrant-vsphere
 
-## The vagrant-vsphere box are hosted via Atlas in "InfraSIM/infrasim-compute" organization, we can define it in Vagrantfile.
+## The vagrant-vsphere box 
+Which is hosted via Atlas in "InfraSIM/infrasim-compute" organization, we can define it in Vagrantfile.
    https://atlas.hashicorp.com/InfraSIM/boxes/infrasim-compute
 
 ## Prepare for the **Vagrantfile** base on test vCenter environment, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference.
@@ -41,7 +42,7 @@ Install vagrant-vsphere plugin:
 Make sure the "template inventory location" and "template name" is the same as in **Vagrantfile**
 ![Clone a template in vCenter](https://github.com/chenge3/farm/blob/master/clone_to_template_in_vCenter%20(2).jpeg)
 
-You can also create a register vm through ESXi vim-cmd.
+### You can also create a register vm through ESXi vim-cmd.
 `# vim-cmd solo/registervm /vmfs/volumes/datastore_name/VM_directory/VM_name.vm`
 
 ## Create Customization Specifications through vSphere Center
