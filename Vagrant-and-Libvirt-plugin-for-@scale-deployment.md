@@ -40,19 +40,19 @@ Here we select a VM with Ubuntu 16.04 installed as Vagrant host server.
 
 ## Use "Packer" and Packer templates to build vagrant box.
    Packer build templates found in [ chef/bento github repo.](https://github.com/chef/bento).
-     > $ git clone https://github.com/chef/bento
+> $ git clone https://github.com/chef/bento
 
-     > $ cd bento
+> $ cd bento
 
-     > $ packer build -only qemu -var "headless=true" ubuntu-14.04.amd64.json
+> $ packer build -only qemu -var "headless=true" ubuntu-14.04.amd64.json
 
-     > $ vagrant box add builds/ubuntu-14.04.libvirt.box --name "InfraSIM"
+> $ vagrant box add builds/ubuntu-14.04.libvirt.box --name "InfraSIM"
 
-     > $ vagrant box list
+> $ vagrant box list
 
-     > InfraSIM             (libvirt, 0)
+> InfraSIM             (libvirt, 0)
 
-     > InfraSIM-Ubuntu-1604 (libvirt, 0)
+> InfraSIM-Ubuntu-1604 (libvirt, 0)
 
 **While building your box using packer, ubuntu-14.04-amd64-libvirt-box is recommended. **
    
@@ -62,6 +62,12 @@ Please prepare this file base on provider info, an example is uploaded to GitHub
 
 ## Run the vagrant command in Vagrant host server to build VMs in Ubuntu.
 > $ vagrant up --provider=libvirt
+
+## Run Virsh command to get vm list
+> $ virsh list
+ 
+ ![virsh vm list](https://github.com/chenge3/farm/blob/master/virsh_vm_list.png)
+
 
 ## We can ssh to target VM
 > $ vagrant ssh vagrant-1
