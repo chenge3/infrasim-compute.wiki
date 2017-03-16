@@ -77,3 +77,14 @@ If add "--debug" parameter we can save output to a file "vagrant.log".
 > $ vagrant up --debug &> vagrant.log
 
 # Reference
+https://www.vagrantup.com/docs/
+ 
+https://github.com/mitchellh/vagrant
+
+https://github.com/vagrant-libvirt/vagrant-libvirt
+
+https://linuxsimba.com/vagrant-libvirt-install
+
+https://github.com/chef/bento
+
+https://www.packer.io/docs/
