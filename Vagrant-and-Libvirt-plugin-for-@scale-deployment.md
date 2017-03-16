@@ -24,18 +24,56 @@ Here we select a VM with Ubuntu 16.04 installed as Vagrant host server.
 
     > $ sudo apt install ~/vagrant_1.9.2_x86_64.deb
 
-Use below command to make sure Vagrant version as your expectation.
-    > $ vagrant -version 
+    > $ vagrant -version  **"to make sure Vagrant version as your expectation"**
 
 * Need to make sure your have all the build dependencies installed for vagrant-libvirt. 
   Ubuntu 12.04/14.04/16.04, Debian:
 
-    > $ apt-get install qemu libvirt-bin ebtables dnsmasq
-
-    > $ apt-get install libxslt-dev libxml2-dev libvirt-dev zlib1g-dev ruby-dev
+    > $ sudo apt-get update
+    > $ sudo apt-get install qemu-kvm libvirt-bin libvirt-dev
+    > $ sudo adduser $USER libvirtd
 
 * Need to install vagrant-libvirt use standard vagrant plugin installation method.
     > $ vagrant plugin install vagrant-libvirt
+    > $ vagrant plugin list
+    > vagrant-libvirt (0.0.37)
+
+## Use "Packer" and Packer templates to build vagrant box.
+   Packer build templates found in [ chef/bento github repo.](https://github.com/chef/bento).
+     > $ git clone https://github.com/chef/bento
+
+     > $ cd bento
+
+     > $ packer build -only qemu -var "headless=true" ubuntu-14.04.amd64.json
+
+     > $ vagrant box add builds/ubuntu-14.04.libvirt.box --name "InfraSIM"
+
+     > $ vagrant box list
+
+     > InfraSIM             (libvirt, 0)
+
+     > InfraSIM-Ubuntu-1604 (libvirt, 0)
+
+**While building your box using packer, ubuntu-14.04-amd64-libvirt-box is recommended. **
+   
+## Prepare Vagrantfile
+Please prepare this file base on provider info, an example is uploaded to GitHub InfraSIM/tools/@scale repo for reference. https://github.com/InfraSIM/tools
 
 
+## Run the vagrant command in Vagrant host server to build VMs in Ubuntu.
+> $ vagrant up --provider=libvirt
 
+## We can ssh to target VM
+> $ vagrant ssh vagrant-1
+
+## We can delete all deployed VMs 
+> $ vagrant destroy
+
+### After all InfraSIM virtual nodes powered up, you can refer to Ansible playbook in InfraSIM/tools repo for further operation on InfraSIMs. 
+https://github.com/InfraSIM/tools/pull/40
+
+### Vagrant logs
+If add "--debug" parameter we can save output to a file "vagrant.log". 
+> $ vagrant up --debug &> vagrant.log
+
+# Reference
