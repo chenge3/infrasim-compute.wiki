@@ -4,6 +4,7 @@ vagrant-vsphere - VMware vSphere provider for Vagrant, allowing Vagrant to contr
 vSphere. First, we can use vagrant to deployment InfraSIM @scale test environment on vCenter, the VMs resources allocation will follow vSphere DRS (Distributed Resource Scheduler).
 We can execute vagrant up, halt, reload, provision, destroy and ssh...command on VMs in parallel.
 
+# Setup and Execution
 ## Vagrant and vSphere plugin setup
 Here we select a VM with Ubuntu 16.04 installed as Vagrant host server.
 
