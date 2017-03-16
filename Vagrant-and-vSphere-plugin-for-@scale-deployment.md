@@ -7,7 +7,7 @@ We can execute vagrant up, halt, reload, provision, destroy and ssh...command on
 ## Vagrant and vSphere plugin setup
 Here we select a VM with Ubuntu 16.04 installed as Vagrant host server.
 
-Vagrant installation:
+* Vagrant installation: 
 
 > $ sudo apt-get install ruby-full
  
@@ -19,7 +19,7 @@ Vagrant installation:
 
 > $ bundle install
 
-**OR** we can install the latest version vagrant from https://www.vagrantup.com/downloads.html
+* **OR** we can install the latest version vagrant from https://www.vagrantup.com/downloads.html
 
 > $ wget https://releases.hashicorp.com/vagrant/1.9.2/vagrant_1.9.2_x86_64.deb 
 
@@ -27,7 +27,7 @@ Vagrant installation:
 
 After the installation execute "vagrant -v" to make sure Vagrant version as your expectation.
 
-Install vagrant-vsphere plugin:
+* Install vagrant-vsphere plugin:
 
 > $ vagrant plugin install vagrant-vsphere
 
@@ -54,7 +54,12 @@ One key point, the NIC numbers in "spec" should match the NIC numbers in vm temp
 ## Run the vagrant command in Vagrant server to clone VMs in vCenter.
 `$ vagrant up --provider=vsphere`
 
-### After all InfraSIM virtual nodes powered up, you can refer to Ansible playbook for further operation on InfraSIMs.
+### After all InfraSIM virtual nodes powered up, you can refer to Ansible playbook in InfraSIM/tools repo for further operation on InfraSIMs. 
+https://github.com/InfraSIM/tools/pull/40
+
+### Vagrant logs
+If add "--debug" parameter we can save output to a file "vagrant.log". 
+`$ vagrant up --debug &> vagrant.log`
 
 # Reference
 https://www.vagrantup.com/docs/ 
