@@ -56,7 +56,7 @@ One key point, the NIC numbers in "spec" should match the NIC numbers in vm temp
 > $ vagrant up --provider=vsphere
 
 ## We can ssh to target VM
-> $ vagrant ssh vagrant-1
+> $ vagrant ssh vagrant-1  
 
 ## We can delete all deployed VMs 
 > $ vagrant destroy
@@ -71,4 +71,5 @@ If add "--debug" parameter we can save output to a file "vagrant.log".
 # Reference
 https://www.vagrantup.com/docs/ 
 https://github.com/mitchellh/vagrant
-https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.wssdk.pg.doc_50%2FPG_Ch13_Resources.15.6.html
+https://github.com/vagrant-libvirt/vagrant-libvirt
+https://linuxsimba.com/vagrant-libvirt-install
