@@ -42,7 +42,7 @@ Please prepare this file base on your exact test vCenter environment, an example
 
 ## Create a template/vm in vSphere/vCenter for vagrant proceed. 
 Make sure the "template inventory location" and "template name" is the same as in **Vagrantfile**
-![Clone a template in vCenter](https://github.com/chenge3/farm/blob/master/clone_to_template_in_vCenter%20(2).jpeg)
+![Clone a template in vCenter](https://github.com/chenge3/pics_for_wiki/blob/master/clone_to_template_in_vCenter.jpeg)
 
 ### You can also create a register vm through ESXi vim-cmd.
 > $ vim-cmd solo/registervm /vmfs/volumes/datastore_name/VM_directory/VM_name.vm
@@ -50,7 +50,7 @@ Make sure the "template inventory location" and "template name" is the same as i
 ## Create Customization Specifications through vSphere Center
 This "spec" will be used one you need to set static IP for "private network".
 One key point, the NIC numbers in "spec" should match the NIC numbers in vm template.
-![Create Customization Specification ](https://github.com/chenge3/farm/blob/master/Create_Customization_Specifications%20(2).jpeg)
+![Create Customization Specification ](https://github.com/chenge3/pics_for_wiki/blob/master/Create_Customization_Specifications.jpeg)
 
 ## Run the vagrant command in Vagrant server to clone VMs in vCenter.
 > $ vagrant up --provider=vsphere
