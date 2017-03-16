@@ -66,7 +66,7 @@ https://github.com/InfraSIM/tools/pull/40
 
 ### Vagrant logs
 If add "--debug" parameter we can save output to a file "vagrant.log". 
-`$ vagrant up --debug &> vagrant.log`
+> $ vagrant up --debug &> vagrant.log
 
 # Reference
 https://www.vagrantup.com/docs/ 
