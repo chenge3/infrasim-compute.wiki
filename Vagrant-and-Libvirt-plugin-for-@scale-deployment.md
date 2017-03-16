@@ -66,7 +66,7 @@ Please prepare this file base on provider info, an example is uploaded to GitHub
 ## Run Virsh command to get vm list
 > $ virsh list
  
- ![virsh vm list](https://github.com/chenge3/farm/blob/master/virsh_vm_list.png)
+ ![virsh vm list](https://github.com/chenge3/pics_for_wiki/blob/master/virsh_vm_list.png)
 
 
 ## We can ssh to target VM
