@@ -2,21 +2,40 @@
 
 Following is just a reference, don't need to add them to your physical machine.
 
-cat /proc/cmdline BOOT_IMAGE=/vmlinuz-4.4.0-64-generic root=/dev/mapper/vxRailSIM--vg-root ro intel_iommu=on hugepagesz=1GB hugepages=4 default_hugepagesz=1GB transparent_hugepage=never
+cat /proc/cmdline BOOT_IMAGE=/vmlinuz-4.4.0-64-generic root=/dev/mapper/vxRailSIM--vg-root ro
+intel_iommu=on hugepagesz=1GB hugepages=4 default_hugepagesz=1GB transparent_hugepage=never
+
+_**vmlinuz**_ is the name of the Linux kernel executable. A kernel is a program that constitutes the central core of a computer operating system. ... An executable, also called an executable file, is a file that can be run as a program. vmlinuz is a compressed Linux kernel, and it is bootable.
+
+_**root**_ Root filesystem
+
+_**ro**_ Mount root device read-only on boot
+
+_**intel_iommu**_ is the kernel parameter used to enable or disable support for the Input-Output Memory Management Unit. It is a device built into some motherboards which is used by processors that support it to direct I/O to physical addresses.
+
+_**HugePages**_ is a feature integrated into the Linux kernel 2.6. Enabling HugePages makes it possible for the operating system to support memory pages greater than the default (usually 4KB).
+
+### Why Huge pages?
+* When a process uses some memory, the CPU is marking the RAM as used by that process. For efficiency, the CPU allocate RAM by chunks of 4K bytes (it's the default value on many platforms). Those chunks are named pages. Those pages can be swapped to disk, etc.
+
+* Since the process address space are virtual, the CPU and the operating system have to remember which page belong to which process, and where it is stored. Obviously, the more pages you have, the more time it takes to find where the memory is mapped. When a process uses 1GB of memory, that's 262144 entries to look up (1GB / 4K). If one Page Table Entry consume 8bytes, that's 2MB (262144 * 8) to look-up.
+
+* Most current CPU architectures support bigger pages (so the CPU/OS have less entries to look-up), those are named Huge pages (on Linux), Super Pages (on BSD) or Large Pages (on Windows), but it all the same thing.
 
 ## 2. Disable Interrupt Balancing (irqbalance)
 
 The Irqbalance daemon is enabled by default. It is designed to distribute hardware interrupts across CPUs in a multi-core system in order to increase performance. However, it can/will cause the cpu running the VM to be stalled, causing dropped Rx packets. When irqbalance is disabled, all interrupts will be handled by cpu0, so the vpp VM should NOT run on cpu0.
 
 Disable irqbalance by setting ENABLED="0" in the default configuration file (/etc/default/irqbalance): ENABLED="0" ONESHOT="0"
+![irqbalance configuration](https://github.com/chenge3/pics_for_wiki/blob/master/IRQ%20configuration.png)
 
 This daemon is enabled by default and periodically forces interrupts to be handled by CPUs in an even, fair manner. However in realtime deployments, applications are typically dedicated and bound to specific CPUs, so the irqbalance daemon is not required.
 
-service irqbalance stop
+`$ service irqbalance stop`
 
-Man page: http://manpages.ubuntu.com/manpages/precise/man1/irqbalance.1.html
+* http://manpages.ubuntu.com/manpages/precise/man1/irqbalance.1.html
 
-https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_MRG/1.3/html/Realtime_Tuning_Guide/sect-Realtime_Tuning_Guide-General_System_Tuning-Interrupt_and_Process_Binding.html
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_MRG/1.3/html/Realtime_Tuning_Guide/sect-Realtime_Tuning_Guide-General_System_Tuning-Interrupt_and_Process_Binding.html
 
 ## 3.Turboboost/Speedstep
 
@@ -43,9 +62,8 @@ Improving disk I/O performance in QEMU 2.5 with the qcow2 L2 cache
 https://blogs.igalia.com/berto/2015/12/17/improving-disk-io-performance-in-qemu-2-5-with-the-qcow2-l2-cache/
 
 ## 7. Kernel Samepage Merging
-
+![KSM](https://github.com/chenge3/pics_for_wiki/blob/master/KSM_Kernel_SamPage_Merging.png)
 KSM is a memory-saving de-duplication feature, that merges anonymous (private) pages (not pagecache ones). Although it started this way, KSM is currently suitable for more than Virtual Machine use, as it can be useful to any application which generates many instances of the same data Enabling KSM KSM only operates on those areas of address space which an application has advised to be likely candidates for merging, by using the madvise(2) system call: int madvise(addr, length, MADV_MERGEABLE). The app may call int madvise(addr, length, MADV_UNMERGEABLE) to cancel that advice and restore unshared pages: whereupon KSM unmerges whatever it merged in that range. Note: this unmerging call may suddenly require more memory than is available - possibly failing with EAGAIN, but more probably arousing the Out-Of-Memory killer.
-
 
 please set the following parameters if use of KSM.
 
