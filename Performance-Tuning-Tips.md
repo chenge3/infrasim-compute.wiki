@@ -181,7 +181,7 @@ Combining above comments we can instruct qemu to create a guest NUMA node that i
 
 The IVSHMEM library facilitates fast zero-copy data sharing among virtual machines (host-to-guest or guest-to-guest) by means of QEMU’s IVSHMEM mechanism. The library works by providing a command line for QEMU to map several hugepages into a single IVSHMEM device. For the guest to know what is inside any given IVSHMEM device , a metadata file is also mapped into the IVSHMEM segment. No work needs to be done by the guest application to map IVSHMEM devices into memory.
 
-A typical DPDK IVSHMEM use case looks like the following.
+A typical **DPDK** (The Data Plane Development Kit (DPDK) is a set of data plane libraries and network interface controller drivers for fast packet processing.) IVSHMEM use case looks like the following.
 ![IVSHMEM](https://github.com/chenge3/pics_for_wiki/blob/master/ivshmem.png)
 
 Now if we do lspci in guest, the ivshmem pci device is shown in it. For performance reasons, it is best to pin host processes and QEMU processes to different cores so that they do not interfere with each other. If NUMA support is enabled, it is also desirable to keep host process’ hugepage memory and QEMU process on the same NUMA node. For the best performance across all NUMA nodes, each QEMU core should be pinned to host CPU core on the appropriate NUMA node. QEMU’s virtual NUMA nodes should also be set up to correspond to physical NUMA nodes. The QEMU IVSHMEM command line creation should be considered the last step before starting the virtual machine. Currently, there is no hot plug support for QEMU IVSHMEM devices, so one cannot add additional memory to an IVSHMEM device once it has been created. Therefore, the correct sequence to run an IVSHMEM application is to run host application first, obtain the command lines for each IVSHMEM device and then run all QEMU instances with guest applications afterwards. It is important to note that once QEMU is started, it holds on to the hugepages it uses for IVSHMEM devices. As a result, if the user wishes to shut down or restart the IVSHMEM host application, it is not enough to simply shut the application down. The virtual machine must also be shut down (if not, it will hold onto outdated host data).
@@ -195,10 +195,26 @@ https://github.com/qemu/qemu/blob/master/docs/specs/ivshmem-spec.txt
 checking if compute node support huge memory page. grep -m1 "pse\|pdpe1gb" /proc/cpuinfo
 configure huge page adding assigning huge page to kernel parameter list /etc/default/grub, meanwhile disable THP for avoiding memory switch, please take a look at item 1.
 Performance command "update-grub" and reboot OS to make it validate.
-Create hugepage folder getgetmkdir /dev/hugepages_node0 mkdir /dev/hugepages_node1
-Mount huge page mount -t hugetlbfs -o pagesize=1G none /dev/hugepages_node0 mount -t hugetlbfs -o pagesize=1G none /dev/hugepages_node1
-Bind two nodes to 4 qemu process -mem-path /dev/hugepages_node0 -mem-path /dev/hugepages_node1
-Checking Hugepage usage grep -i huge /proc/meminfo or grep . /sys/devices/system/node/node*/hugepages/hugepages*kB/nr_hugepages
+Create hugepage folder:
+  `mkdir /dev/hugepages_node0`
+  `mkdir /dev/hugepages_node1`
+
+Mount huge page:
+  `mount -t hugetlbfs -o pagesize=1G none /dev/hugepages_node0`
+  `mount -t hugetlbfs -o pagesize=1G none /dev/hugepages_node1`
+
+Bind two nodes to 4 qemu process: 
+  `-mem-path /dev/hugepages_node0` 
+  `-mem-path /dev/hugepages_node1`
+Checking Hugepage usage
+  `grep -i huge /proc/meminfo`
+or 
+  `grep /sys/devices/system/node/node*/hugepages/hugepages*kB/nr_hugepages`
+   example on Dell C6320: 
+   `$cat  /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages`
+   `0`
+   `$cat  /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages`
+   `0`
 
 ### 5. Disk I/O
 
@@ -241,18 +257,28 @@ http://www.glennklockwood.com/hpc-howtos/process-affinity.html
 
 ## 15. Ramdisk
 
-mkdir /mnt/ramdisk[x] chmod [value] /mnt/ramdisk[x] mount -t tmpfs -o size=[yy] tmpfs /mnt/ramdisk[x]
+**RAMDisk** is a program that takes a portion of your system memory and uses it as a disk drive. The more RAM your computer has, the larger the RAMDisk you can create.
+
+  `mkdir /mnt/ramdisk[x] `
+  `chmod [value] /mnt/ramdisk[x] `
+  `mount -t tmpfs -o size=[yy] tmpfs /mnt/ramdisk[x]`
 
 To test write speed of RAM disk, you can use dd utility.
 
-sudo dd if=/dev/zero of=/mnt/ramdisk0/zero bs=4k count=10000
+ `sudo dd if=/dev/zero of=/mnt/ramdisk0/zero bs=4k count=10000`
+
 To test read speed, run:
 
-sudo dd if=/mnt/ramdisk/zero of=/dev/null bs=4k count=10000
-mount -t [TYPE] -o size=[SIZE] [FSTYPE] [MOUNTPOINT] Substitute the following attirbutes for your own values:
-[TYPE] is the type of RAM disk to use; either tmpfs or ramfs.
-[SIZE] is the size to use for the file system. Remember that ramfs does not have a physical limit and is specified as a starting size.
-[FSTYPE] is the type of RAM disk to use; either tmpfs, ramfs, ext4, etc.
+ `sudo dd if=/mnt/ramdisk/zero of=/dev/null bs=4k count=10000`
+ `mount -t [TYPE] -o size=[SIZE] [FSTYPE] [MOUNTPOINT]`
+
+Substitute the following attributes for your own values:
+
+     * [TYPE] is the type of RAM disk to use; either tmpfs or ramfs.
+     * [SIZE] is the size to use for the file system. Remember that ramfs does not have a physical limit and is specified 
+              as a starting size.
+     * [FSTYPE] is the type of RAM disk to use; either tmpfs, ramfs, ext4, etc.
+
 http://osr507doc.sco.com/man/html.HW/ramdisk.HW.html
 
 http://leeon.me/a/linux-ramdisk-tmpfs-ramfs
@@ -260,6 +286,16 @@ http://leeon.me/a/linux-ramdisk-tmpfs-ramfs
 ## 16. Tune the Linux Ext4 file system for optimal performance
 
 mount -o nobarrier,nodiscard,data=writeback /dev/sd /sd
+
+**noatime** Do not update inode access times on this file system (e.g., for faster access on the news spool to speed up news servers). This works for all inode types (directories too), so implies nodiratime.
+
+**nodiration** Do not update directory inode access times on this file system. If noatime option is set, this option is not needed.
+
+**nobarrier** Enable/disable the use of block-layer write barriers. Write barriers ensure that certain IOs make it through the device cache and are on persis-tent storage. If disabled on a device with a volatile (non-battery-backed) write-back cache, the nobarrier option will lead to filesystem corruption on a system crash or power loss.
+
+**nodiscard** Controls whether ext4 should issue discard/TRIM commands to the underlying block device when blocks are freed.  This is useful for SSD devices and sparse/thinly-provisioned LUNs, but it is off by default until sufficient testing has been done.
+
+**data=writeback** Data ordering is not preserved - data may be written into the main file system after its metadata has been committed to the journal. This is rumored to be the highest-throughput option. It guarantees internal file system integrity, however it can allow old data to appear in files after a crash and journal recovery.
 
 http://searchenterpriselinux.techtarget.com/tip/Tuning-the-Ext4-file-system-for-optimal-performance
 
