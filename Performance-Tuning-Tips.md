@@ -37,7 +37,7 @@ This daemon is enabled by default and periodically forces interrupts to be handl
 
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_MRG/1.3/html/Realtime_Tuning_Guide/sect-Realtime_Tuning_Guide-General_System_Tuning-Interrupt_and_Process_Binding.html
 
-## 3.Turboboost/Speedstep
+## 3. Turboboost/Speedstep
 
 Speedstep is a CPU feature that dynamically adjusts the frequency of processor to meet processing needs, decreasing the frequency under low cpu-load conditions. Turboboost overclocks a core when the demand for cpu is high. Turboboost requires that Speedstep is enabled. While these two configuration are good for power saving they could introduce a variance in dataplane performance when there is a burst of packets. For consistency of behavior, these two features should be disabled. For maximum performance, Speedstep and Turboboost can both be enabled. BIOS changes are likely not sufficient to enable Turboboost. The host OS may also need changes to support running at higher clock speeds. The specific configuration changes required are different on Ubuntu, CentOS, RedHat, etc. On Ubuntu, “performance” mode for all CPU cores should be set in these files: for CPUFREQ in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do [ -f $CPUFREQ ] || continue; echo -n performance > $CPUFREQ; done
 
@@ -124,9 +124,9 @@ If you have I/O bound load, it might be your best choice.
 
 _**Virtio**_ is a virtualization standard for network and disk device drivers where just the guest's device driver "knows" it is running in a virtual environment, and cooperates with the hypervisor.
 
-## 10.transparent hugepage
+## 10. transparent hugepage
 
-echo nerver > /sys/kernel/mm/transparent_hugepage/defrag
+echo never > /sys/kernel/mm/transparent_hugepage/defrag
 
 echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
@@ -145,11 +145,11 @@ When you use Kernel same-page merging (KSM) to share memory pages between guest 
 
 ## 12. Qemu Options
 
-1.-realtime
+### 1. -realtime
 
 -realtime mlock=off
 
-2.-numa && -object
+### 2. -numa && -object
 
  * object memory-backend-ram,size=65536M,policy=bind,prealloc=on,host-nodes=0,id=ram-node0 -numa node,nodeid=0,cpus=0-7,memdev=ram-node0
 
@@ -161,23 +161,28 @@ When you use Kernel same-page merging (KSM) to share memory pages between guest 
 
 **Notes:**
 
-a. -numa node,nodeid=0,cpus=0,memdev=ram-node0 to create a guest NUMA node
+  a. -numa node,nodeid=0,cpus=0,memdev=ram-node0 to create a guest NUMA node
 
-b. -object memory-backend-ram,size=256M,id=ram-node0 to tell qemu which memory region on which host's NUMA node it should allocate the guest memory from.
+  b. -object memory-backend-ram,size=256M,id=ram-node0 to tell qemu which memory region on which host's NUMA node it should allocate the guest memory from.
 
-c. -object size=[memory], this memory must be equal another option -m [memory] of qemu, both of them have to ensure that's free memory size, we can fetch them from the command: "numactl --hardware".
+  c. -object size=[memory], this memory must be equal another option -m [memory] of qemu, both of them have to ensure that's free memory size, we can fetch them from the command: "numactl --hardware".
 
-numactl --hardware available: 2 nodes (0-1) node 0 cpus: 0 1 2 3 4 5 6 7 8 9 20 21 22 23 24 25 26 27 28 29 node 0 size: 128895 MB node 0 free: 68283 MB node 1 cpus: 10 11 12 13 14 15 16 17 18 19 30 31 32 33 34 35 36 37 38 39 node 1 size: 129020 MB node 1 free: 22851 MB node distances: node 0 1 0: 10 21 1: 21 10
+  numactl --hardware available: 2 nodes (0-1) node 0 cpus: 0 1 2 3 4 5 6 7 8 9 20 21 22 23 24 25 26 27 28 29 node 0 size: 
+  128895 MB node 0 free: 68283 MB node 1 cpus: 10 11 12 13 14 15 16 17 18 19 30 31 32 33 34 35 36 37 38 39 node 1 size: 
+  129020 MB node 1 free: 22851 MB node distances: node 0 1 0: 10 21 1: 21 10
 
-d. -numa node, cpus=[qemu cpu core on guest system, not physical cpu cores or sockets], in general, its value is 0-7.
+  d. -numa node, cpus=[qemu cpu core on guest system, not physical cpu cores or sockets], in general, its value is 0-7.
 
-e. btw, it should be care about "-smp 8,sockets=2,cores=4,threads=1", smp=sockets * cores * threads
+  e. btw, it should be care about "-smp 8,sockets=2,cores=4,threads=1", smp=sockets * cores * threads
 
 Combining above comments we can instruct qemu to create a guest NUMA node that is tied to a host NUMA node.
 
-3.Inter-VM Shared Memory device
+### 3. Inter-VM Shared Memory device
 
 The IVSHMEM library facilitates fast zero-copy data sharing among virtual machines (host-to-guest or guest-to-guest) by means of QEMU’s IVSHMEM mechanism. The library works by providing a command line for QEMU to map several hugepages into a single IVSHMEM device. For the guest to know what is inside any given IVSHMEM device , a metadata file is also mapped into the IVSHMEM segment. No work needs to be done by the guest application to map IVSHMEM devices into memory.
+
+A typical DPDK IVSHMEM use case looks like the following.
+![IVSHMEM](https://github.com/chenge3/pics_for_wiki/blob/master/ivshmem.png)
 
 Now if we do lspci in guest, the ivshmem pci device is shown in it. For performance reasons, it is best to pin host processes and QEMU processes to different cores so that they do not interfere with each other. If NUMA support is enabled, it is also desirable to keep host process’ hugepage memory and QEMU process on the same NUMA node. For the best performance across all NUMA nodes, each QEMU core should be pinned to host CPU core on the appropriate NUMA node. QEMU’s virtual NUMA nodes should also be set up to correspond to physical NUMA nodes. The QEMU IVSHMEM command line creation should be considered the last step before starting the virtual machine. Currently, there is no hot plug support for QEMU IVSHMEM devices, so one cannot add additional memory to an IVSHMEM device once it has been created. Therefore, the correct sequence to run an IVSHMEM application is to run host application first, obtain the command lines for each IVSHMEM device and then run all QEMU instances with guest applications afterwards. It is important to note that once QEMU is started, it holds on to the hugepages it uses for IVSHMEM devices. As a result, if the user wishes to shut down or restart the IVSHMEM host application, it is not enough to simply shut the application down. The virtual machine must also be shut down (if not, it will hold onto outdated host data).
 
@@ -185,7 +190,7 @@ Now if we do lspci in guest, the ivshmem pci device is shown in it. For performa
 -device ivshmem-doorbell,vectors=1,chardev=id -chardev socket,path=/tmp/ivshmem_socket,id=id
 https://github.com/qemu/qemu/blob/master/docs/specs/ivshmem-spec.txt
 
-### 4.Mount Huge Page to Qemu
+### 4. Mount Huge Page to Qemu
 
 checking if compute node support huge memory page. grep -m1 "pse\|pdpe1gb" /proc/cpuinfo
 configure huge page adding assigning huge page to kernel parameter list /etc/default/grub, meanwhile disable THP for avoiding memory switch, please take a look at item 1.
