@@ -39,7 +39,16 @@ This daemon is enabled by default and periodically forces interrupts to be handl
 
 ## 3. Turboboost/Speedstep
 
-Speedstep is a CPU feature that dynamically adjusts the frequency of processor to meet processing needs, decreasing the frequency under low cpu-load conditions. Turboboost overclocks a core when the demand for cpu is high. Turboboost requires that Speedstep is enabled. While these two configuration are good for power saving they could introduce a variance in dataplane performance when there is a burst of packets. For consistency of behavior, these two features should be disabled. For maximum performance, Speedstep and Turboboost can both be enabled. BIOS changes are likely not sufficient to enable Turboboost. The host OS may also need changes to support running at higher clock speeds. The specific configuration changes required are different on Ubuntu, CentOS, RedHat, etc. On Ubuntu, “performance” mode for all CPU cores should be set in these files: for CPUFREQ in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do [ -f $CPUFREQ ] || continue; echo -n performance > $CPUFREQ; done
+Speedstep is a CPU feature that dynamically adjusts the frequency of processor to meet processing needs, decreasing the frequency under low cpu-load conditions. Turboboost overclocks a core when the demand for cpu is high. Turboboost requires that Speedstep is enabled. While these two configuration are good for power saving they could introduce a variance in dataplane performance when there is a burst of packets. For consistency of behavior, these two features should be disabled. For maximum performance, Speedstep and Turboboost can both be enabled. BIOS changes are likely not sufficient to enable Turboboost. The host OS may also need changes to support running at higher clock speeds. The specific configuration changes required are different on Ubuntu, CentOS, RedHat, etc. On Ubuntu, “performance” mode for all CPU cores should be set in these files: 
+
+  `for CPUFREQ in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; `
+
+  `do [ -f $CPUFREQ ] || continue; `
+
+  `echo -n performance > $CPUFREQ; `
+
+  `done`
+
 
 `grep -E '^model name|^cpu MHz' /proc/cpuinfo`
 
