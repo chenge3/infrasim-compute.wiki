@@ -101,23 +101,19 @@ adjust the sleep time of ksm:
 
 Suggestion to disable KSM and daemon [ksmd] if only focus on the performance of VM.
 
-## 8. Automatic NUMA Balancing
+## 8. Automatic NUMA(Non-Uniform Memory Access) Balancing
 
 echo 1 > /proc/sys/kernel/numa_balancing
 
 Virtualization Tuning and Optimization Guide, Automatic NUMA balancing improves the performance of applications running on NUMA hardware systems, without any manual tuning required for Red Hat Enterprise Linux 7 guests. Automatic NUMA balancing moves tasks, which can be threads or processes, closer to the memory they are accessing.
 
-In the UMA memory architecture, all processors access shared memory through a bus (or another type of interconnect) as seen in the following diagram:
+![Automatic NUMA Balancing](https://github.com/chenge3/pics_for_wiki/blob/master/shak-larryjederperfandtuningsummit14part1final-26-638.jpg)
 
-![NUMA](https://github.com/chenge3/pics_for_wiki/blob/master/NUMA.jpg)
+In the UMA memory architecture, all processors access shared memory through a bus (or another type of interconnect) as seen in the following diagram:
 
 In the NUMA shared memory architecture, each processor has its own local memory module that it can access directly with a distinctive performance advantage. At the same time, it can also access any memory module belonging to another processor using a shared bus (or some other type of interconnect) as seen in the diagram below:
 
-![UMA](https://github.com/chenge3/pics_for_wiki/blob/master/UMA.jpg)
-
 Modern multiprocessor systems mix these basic architectures as seen in the following diagram:
-
-![Multi-processor_NUMA](https://github.com/chenge3/pics_for_wiki/blob/master/Multipleprocessor_NUMA.jpg)
 
 ## 9. Perprocess IO Queue
 
